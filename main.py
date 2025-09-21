@@ -55,10 +55,10 @@ class Circle(BasicShape):
         self.area = math.pi * self._radius ** 2
 
 class Rectangle(BasicShape):
-    def __init__(self, l, w, n="Rectangle"):
+    def __init__(self, L, W, n="Rectangle"):
         super().__init__(n)
-        self._length = l
-        self._width = w
+        self._length = L
+        self._width = W
         self.calc_area()
 
     @property
@@ -86,7 +86,7 @@ class Square(Rectangle):
     def __init__(self, s, n="Square"):
         self._side = s
         super().__init__(s, s, n)
-        self.name = n  # Use property setter instead of set_name
+        self.name = n
 
     @property
     def side(self):
@@ -99,9 +99,7 @@ class Square(Rectangle):
         self._width = value
         self.calc_area()
 
-# Test program
 def main():
-    # Create list of shapes
     shapes = [
         Circle(0, 0, 4, "Circle_1"),
         Circle(2, 3, 9, "Circle_2"),
@@ -119,20 +117,20 @@ def main():
     print("\n--- Getter/setter check ---")
 
     # Circle test
-    circle = shapes[0]  # Circle_1
+    circle = shapes[0]
     print(f"{circle.name} Current: {circle.radius} {circle.area:.5f}")
     circle.radius = circle.radius * 2
     print(f"{circle.name} Doubled: {circle.radius} {circle.area:.5f}")
 
     # Rectangle test
-    rectangle = shapes[2]  # Rectangle_1
+    rectangle = shapes[2]
     print(f"{rectangle.name} Current: {rectangle.length} {rectangle.width} {rectangle.area:.0f}")
     rectangle.length = rectangle.length * 2
     rectangle.width = rectangle.width * 2
     print(f"{rectangle.name} Doubled: {rectangle.length} {rectangle.width} {rectangle.area:.0f}")
 
     # Square test
-    square = shapes[4]  # Square
+    square = shapes[4]
     print(f"{square.name} Current: {square.side} {square.area:.0f}")
     square.side = square.side * 2
     print(f"{square.name} Doubled: {square.side} {square.area:.0f}")
